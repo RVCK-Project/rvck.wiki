@@ -10,8 +10,8 @@
      - [补丁描述信息](https://github.com/RVCK-Project/rvck/wiki/%E8%A1%A5%E4%B8%81%E6%8F%8F%E8%BF%B0%E4%BF%A1%E6%81%AF)
      - [提交 PR](https://github.com/RVCK-Project/rvck/wiki/%E6%8F%90%E4%BA%A4-PR)
   - 第三部分: 项目信息
-     - [rvck‐olk 开发树构型](https://github.com/RVCK-Project/rvck/wiki/rvck%E2%80%90olk%E5%BC%80%E5%8F%91%E6%A0%91%E6%9E%84%E5%9E%8B)
-     - [rvck 维护策略](https://github.com/RVCK-Project/rvck/wiki/rvck%E2%80%90olk%E7%BB%B4%E6%8A%A4%E7%AD%96%E7%95%A5)
+     - [rvck‐olk 开发树构型](https://github.com/RVCK-Project/rvck/wiki/rvck%E5%BC%80%E5%8F%91%E6%A0%91%E6%9E%84%E5%9E%8B)
+     - [rvck 维护策略](https://github.com/RVCK-Project/rvck/wiki/rvck%E7%BB%B4%E6%8A%A4%E7%AD%96%E7%95%A5)
   - 第四部分: 例子和公共问题
      - [Case1: Backport AIA](https://github.com/RVCK-Project/rvck/wiki/Case1:-Backport-AIA)
      - [FAQ](https://github.com/RVCK-Project/rvck/wiki/FAQ)
