@@ -28,7 +28,7 @@ RVCK 的贡献基于 Github 进行，基本流程如下：
 
 Issue 主要分以下几类：
 
-- **Type\-A**: Baclport 上游主线的 new feature，包括改进。
+- **Type\-A**: Backport 上游主线的 new feature，包括改进。
 
 - **Type\-B**: Backport 上游主线的 bugfix，注意对于此类 bugfix，必须在 RVCK 上也必须能复现。
 
