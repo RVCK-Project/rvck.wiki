@@ -82,7 +82,7 @@ Issue 主要分以下几类：
 
 RVCK 遵循 kernel\.org 社区的规范（具体参考 [“Submitting patches: the essential guide to getting your code into the kernel”](https://docs.kernel.org/process/submitting-patches.html)）。添加以下额外要求，主要是在 commit message 上。
 
-在 commit message 上，借鉴了 openEuler 内核的部分特点，在补丁的 subject 和commit message 之间，添加了一些用于补丁追踪的 tag，我们称之为 **RVCK patch tag**，与 commit message 之间用一条虚线隔开，例如下面这个例子中的第 3 行到第 7 行：
+在 commit message 上，借鉴了 openEuler 内核的部分特点，在补丁的 subject 和 commit message 之间，添加了一些用于补丁追踪的 tag，我们称之为 **RVCK patch tag**，与 commit message 之间用一条虚线隔开，例如下面这个例子中的第 3 行到第 7 行：
 
 ```
 RISC-V: KVM: Save trap CSRs in kvm_riscv_vcpu_enter_exit()
@@ -109,7 +109,7 @@ Signed-off-by: Gao Rui <gao.rui@zte.com.cn>
 
 其中每一行的描述针对不同类型的 issue 内容文字稍有不同
 
-- 第 3 行：必须。如果是 **Type\-A** 和 **Type\-B** 的，写 "mainline inclusion", 表示是 backport 的上游主线代码，如果是其他类型的，可以写 "community inclusion" 或者 “dist inclusion” 以示来自非上游主线。
+- 第 3 行：必须。如果是 **Type\-A** 和 **Type\-B** 的，写 "mainline inclusion", 表示是 backport 的上游主线代码，如果是其他类型的，可以写 "community inclusion" 或者 “dist inclusion” 以示来自非上游主线。其中 "community inclusion" 表示来自开源补丁但还没有被主线接纳；“dist inclusion” 表示来自其他类型的补丁。这里的定义参考了 ["openEuler内核补丁提交规范"](https://raw.gitcode.com/openeuler/community/raw/master/sig/Kernel/%E8%A1%A5%E4%B8%81%E6%8F%90%E4%BA%A4%E8%A7%84%E8%8C%83.md)。
 
 - 第 4 行：可选。对于 **Type\-A** 和 **Type\-B** 才需要，注明该 backport 的补丁是从哪个主线版本开始进入上游主线的
 
