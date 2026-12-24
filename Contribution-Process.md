@@ -111,13 +111,15 @@ Signed-off-by: Gao Rui <gao.rui@zte.com.cn>
 
 - 第 3 行：必须。如果是 **Type\-A** 和 **Type\-B** 的，写 "mainline inclusion", 表示是 backport 的上游主线代码，如果是其他类型的，可以写 "community inclusion" 或者 “dist inclusion” 以示来自非上游主线。其中 "community inclusion" 表示来自开源补丁但还没有被主线接纳；“dist inclusion” 表示来自其他类型的补丁。这里的定义参考了 ["openEuler内核补丁提交规范"](https://raw.gitcode.com/openeuler/community/raw/master/sig/Kernel/%E8%A1%A5%E4%B8%81%E6%8F%90%E4%BA%A4%E8%A7%84%E8%8C%83.md)。
 
-- 第 4 行：可选。对于 **Type\-A** 和 **Type\-B** 才需要，注明该 backport 的补丁是从哪个主线版本开始进入上游主线的
+- 第 4 行：可选，只有对于 **Type\-A** 和 **Type\-B** 才需要，即第 3 行标记为 "mainline inclusion" 时才需要，用于注明该 backport 的补丁是从哪个主线版本开始进入上游主线的
 
-- 第 5 行：可选。对于 **Type\-A** 和 **Type\-B** 才需要，注明该 backport 的补丁在上游主线中的 commit ID（hashcode\), 建议至少 12 位
+- 第 5 行：可选，只有对于 **Type\-A** 和 **Type\-B** 才需要，，即第 3 行标记为 "mainline inclusion" 时才需要，用于注明该 backport 的补丁在上游主线中的 commit ID（hashcode\), 建议至少 12 位
 
-- 第 6 行：必须。如果是新特性开发，填 feature，如果是故障修复，填 bugfix。
+- 第 6 行：category 是必须的。如果是新特性开发，填 feature，如果是故障修复，填 bugfix。
 
-- 第 7 行：必须。该补丁对应的 RVCK 的 issue 的 URL。
+- 第 7 行：bugzilla 是必须。该补丁对应的 RVCK 的 github 仓库中 issue 的 URL。
+
+- 基本上以上内容足够，其他项目不要随便添加。
 
 其他注意事项：
 
@@ -125,7 +127,7 @@ Signed-off-by: Gao Rui <gao.rui@zte.com.cn>
 
 - 摘取补丁时应该保证补丁修改尽量和 backport 的补丁保持一致，如果因为基线差异导致需要调整，请在 commit message 的签名区所添加的提交者的签名前插入一行说明（用 \[\] 括起来），以方便 review 代码的人了解 RVCK 和上游补丁存在着比较重要的差异，具体参考 [\[内核文档：修改补丁\]](https://docs.kernel.org/6.6/translations/zh_CN/maintainer/modifying-patches.html)。例子：
 
-  ```SQL
+  ```txt
   RISC-V: KVM: xxxxxx
   
   mainline inclusion
@@ -136,8 +138,30 @@ Signed-off-by: Gao Rui <gao.rui@zte.com.cn>
   
   --------------------------------
   
-  xxxxxxx
-  
+  backport 的上游补丁的原始提交注释
+
+  Signed-off-by: Anup Patel <apatel@ventanamicro.com>
+  [something is modified due to some reason]
+  Signed-off-by: backport submitter <Jack@xxx.com>
+  ```
+
+  如果实在觉得一行不足以说清楚，可以在 github 的 PR 上补充，或者写在 **RVCK patch tag** 区，即写在 "-----" 之前的区域。例子：
+
+  ```txt
+  RISC-V: KVM: xxxxxx
+
+  mainline inclusion
+  from mainline-6.12-rc6
+  commit 123456789012
+  category: feature
+  bugzilla: https://github.com/RVCK-Project/rvck/issues/xxx
+
+  backport 过程中作者补充的更多解释，用于一行 [] 写不下的时候
+
+  --------------------------------
+
+  backport 的上游补丁的原始提交注释
+
   Signed-off-by: Anup Patel <apatel@ventanamicro.com>
   [something is modified due to some reason]
   Signed-off-by: backport submitter <Jack@xxx.com>
